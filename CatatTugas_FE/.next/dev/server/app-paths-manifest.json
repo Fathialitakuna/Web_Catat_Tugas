@@ -1,6 +1,6 @@
 {
+  "/catat-tugas/page": "app/catat-tugas/page.js",
   "/dashboard/page": "app/dashboard/page.js",
   "/login/page": "app/login/page.js",
-  "/page": "app/page.js",
-  "/register/page": "app/register/page.js"
+  "/page": "app/page.js"
 }

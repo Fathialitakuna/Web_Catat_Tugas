@@ -19,7 +19,7 @@ function Home() {
         "Home.useEffect": ()=>{
             const user = localStorage.getItem("user");
             if (user) {
-                router.push("/dashboard");
+                router.push("/register");
             } else {
                 router.push("/login");
             }

@@ -29,21 +29,32 @@ export default function LoginPage() {
     setIsLoading(true)
 
     try {
-      const users = JSON.parse(localStorage.getItem("users") || "[]")
-      const user = users.find((u: any) => u.email === email && u.password === password)
+      const response = await fetch("http://localhost:8000/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          email: email,
+          password: password,
+        }),
+      })
 
-      if (!user) {
-        setError("Email atau password salah")
+      const data = await response.json()
+
+      if (!response.ok) {
+        setError(data.message || "Email atau password salah")
         setIsLoading(false)
         return
       }
 
-      localStorage.setItem("user", JSON.stringify({ id: user.id, name: user.name, email: user.email }))
-      localStorage.setItem("tasks", JSON.stringify([]))
+      // Simpan token dan user di localStorage
+      localStorage.setItem("token", data.token)
+      localStorage.setItem("user", JSON.stringify(data.user))
 
-      setTimeout(() => {
-        router.push("/dashboard")
-      }, 500)
+      // Redirect ke dashboard
+      router.push("/dashboard")
     } catch (err) {
       setError("Terjadi kesalahan saat login")
     } finally {
